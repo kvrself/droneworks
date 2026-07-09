@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "droneworks:block/tilting_propeller_bearing/block",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "droneworks:block/tilting_propeller_bearing/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "droneworks:block/tilting_propeller_bearing/block",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "droneworks:block/tilting_propeller_bearing/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "droneworks:block/tilting_propeller_bearing/block"
+    },
+    "facing=west": {
+      "model": "droneworks:block/tilting_propeller_bearing/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

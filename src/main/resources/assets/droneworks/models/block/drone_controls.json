@@ -1,0 +1,6 @@
+{
+  "parent": "droneworks:block/template_atlas_cube",
+  "textures": {
+    "atlas": "droneworks:block/drone_controls"
+  }
+}

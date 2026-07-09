@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "droneworks:drone_propeller"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "droneworks:blocks/drone_propeller"
+}

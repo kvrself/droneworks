@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "droneworks:block/commander_seat"
+    }
+  }
+}

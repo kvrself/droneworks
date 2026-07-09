@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/seat",
+  "textures": {
+    "0": "droneworks:block/commander_seat_bottom",
+    "1": "droneworks:block/commander_seat_top",
+    "2": "droneworks:block/commander_seat_side"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "droneworks:block/drone_controls"
+    },
+    "facing=east": {
+      "model": "droneworks:block/drone_controls",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "droneworks:block/drone_controls",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "droneworks:block/drone_controls",
+      "y": 270
+    }
+  }
+}

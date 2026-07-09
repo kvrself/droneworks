@@ -1,0 +1,17 @@
+.gradle/
+build/
+run/
+runs/
+out/
+repo/
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Local-only Claude Code settings (personal permissions).
+.claude/settings.local.json
+
+# Local dependency jars for development.
+libs/*.jar

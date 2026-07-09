@@ -1,0 +1,35 @@
+{
+	"textures": {
+		"casing": "create:block/andesite_casing",
+		"top": "create:block/bearing_top",
+		"back": "create:block/gearbox",
+		"particle": "create:block/andesite_casing"
+	},
+	"elements": [
+		{
+			"name": "body",
+			"from": [0, 0, 0],
+			"to": [16, 13, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 13], "texture": "#casing"},
+				"east": {"uv": [0, 0, 16, 13], "texture": "#casing"},
+				"south": {"uv": [0, 0, 16, 13], "texture": "#casing"},
+				"west": {"uv": [0, 0, 16, 13], "texture": "#casing"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#casing"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#back", "cullface": "down"}
+			}
+		},
+		{
+			"name": "plate",
+			"from": [1, 13, 1],
+			"to": [15, 16, 15],
+			"faces": {
+				"north": {"uv": [1, 0, 15, 3], "texture": "#casing"},
+				"east": {"uv": [1, 0, 15, 3], "texture": "#casing"},
+				"south": {"uv": [1, 0, 15, 3], "texture": "#casing"},
+				"west": {"uv": [1, 0, 15, 3], "texture": "#casing"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#top"}
+			}
+		}
+	]
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=up,blade_rotation=0":    { "model": "droneworks:block/drone_blade" },
+    "facing=up,blade_rotation=1":    { "model": "droneworks:block/drone_blade", "y": 90 },
+    "facing=up,blade_rotation=2":    { "model": "droneworks:block/drone_blade", "y": 180 },
+    "facing=up,blade_rotation=3":    { "model": "droneworks:block/drone_blade", "y": 270 },
+    "facing=down,blade_rotation=0":  { "model": "droneworks:block/drone_blade" },
+    "facing=down,blade_rotation=1":  { "model": "droneworks:block/drone_blade", "y": 90 },
+    "facing=down,blade_rotation=2":  { "model": "droneworks:block/drone_blade", "y": 180 },
+    "facing=down,blade_rotation=3":  { "model": "droneworks:block/drone_blade", "y": 270 },
+    "facing=north,blade_rotation=0": { "model": "droneworks:block/drone_blade" },
+    "facing=north,blade_rotation=1": { "model": "droneworks:block/drone_blade", "y": 90 },
+    "facing=north,blade_rotation=2": { "model": "droneworks:block/drone_blade", "y": 180 },
+    "facing=north,blade_rotation=3": { "model": "droneworks:block/drone_blade", "y": 270 },
+    "facing=south,blade_rotation=0": { "model": "droneworks:block/drone_blade" },
+    "facing=south,blade_rotation=1": { "model": "droneworks:block/drone_blade", "y": 90 },
+    "facing=south,blade_rotation=2": { "model": "droneworks:block/drone_blade", "y": 180 },
+    "facing=south,blade_rotation=3": { "model": "droneworks:block/drone_blade", "y": 270 },
+    "facing=east,blade_rotation=0":  { "model": "droneworks:block/drone_blade" },
+    "facing=east,blade_rotation=1":  { "model": "droneworks:block/drone_blade", "y": 90 },
+    "facing=east,blade_rotation=2":  { "model": "droneworks:block/drone_blade", "y": 180 },
+    "facing=east,blade_rotation=3":  { "model": "droneworks:block/drone_blade", "y": 270 },
+    "facing=west,blade_rotation=0":  { "model": "droneworks:block/drone_blade" },
+    "facing=west,blade_rotation=1":  { "model": "droneworks:block/drone_blade", "y": 90 },
+    "facing=west,blade_rotation=2":  { "model": "droneworks:block/drone_blade", "y": 180 },
+    "facing=west,blade_rotation=3":  { "model": "droneworks:block/drone_blade", "y": 270 }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "simulated:gyroscopic_mechanism"
+    },
+    {
+      "item": "create:brass_casing"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "droneworks:drone_controls"
+  }
+}

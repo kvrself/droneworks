@@ -1,0 +1,8 @@
+{
+  "propeller": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "droneworks:propeller", "stream": false }
+    ]
+  }
+}

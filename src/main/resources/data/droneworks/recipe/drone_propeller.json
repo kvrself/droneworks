@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "aeronautics:andesite_propeller"
+    },
+    {
+      "item": "simulated:gimbal_sensor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "droneworks:drone_propeller"
+  }
+}

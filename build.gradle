@@ -1,0 +1,172 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.141'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
+    exclude('**/*.bbmodel')
+    exclude('src/generated/**/.cache')
+}
+
+repositories {
+    flatDir {
+        dirs 'libs'
+    }
+    mavenCentral()
+    maven { url = "https://maven.neoforged.net/releases" }
+    maven { url = "https://maven.ithundxr.dev/snapshots" }
+    maven { url = "https://maven.ryanhcode.dev/releases" }
+    maven { url = "https://maven.blamejared.com/" }
+    maven { url = "https://maven.squiddev.cc" }
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            data()
+            programArguments.addAll(
+                    '--mod', project.mod_id,
+                    '--all',
+                    '--output', file('src/generated/resources/').absolutePath,
+                    '--existing', file('src/main/resources/').absolutePath
+            )
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // Compile against the same local API jars the installed Aeronautics stack provides at runtime.
+    compileOnly fileTree(
+            dir: "${System.getProperty('user.home')}/.gradle/caches/modules-2/files-2.1/dev.eriksonn.aeronautics/aeronautics-neoforge-${minecraft_version}/${aeronautics_version}",
+            include: "**/aeronautics-neoforge-${minecraft_version}-${aeronautics_version}.jar"
+    )
+    compileOnly fileTree(
+            dir: "${System.getProperty('user.home')}/.gradle/caches/modules-2/files-2.1/com.simibubi.create/create-${minecraft_version}/6.0.10-280",
+            include: "**/create-${minecraft_version}-6.0.10-280.jar"
+    )
+    compileOnly fileTree(
+            dir: "${System.getProperty('user.home')}/.gradle/caches/modules-2/files-2.1/com.tterrag.registrate/Registrate/MC1.21-1.3.0+67",
+            include: "**/Registrate-MC1.21-1.3.0+67.jar"
+    )
+    compileOnly fileTree(
+            dir: "${System.getProperty('user.home')}/.gradle/caches/modules-2/files-2.1/dev.engine-room.flywheel/flywheel-neoforge-api-${minecraft_version}/1.0.6",
+            include: "**/flywheel-neoforge-api-${minecraft_version}-1.0.6.jar"
+    )
+    compileOnly fileTree(
+            dir: "${System.getProperty('user.home')}/.gradle/caches/modules-2/files-2.1/net.createmod.ponder/ponder-neoforge/1.0.82+mc${minecraft_version}",
+            include: "**/ponder-neoforge-1.0.82+mc${minecraft_version}.jar"
+    )
+    compileOnly fileTree(
+            dir: "${System.getProperty('user.home')}/.gradle/caches/modules-2/files-2.1/dev.ryanhcode.sable/sable-neoforge-${minecraft_version}/${sable_version}",
+            include: "**/sable-neoforge-${minecraft_version}-${sable_version}.jar"
+    )
+    compileOnly fileTree(
+            dir: "${System.getProperty('user.home')}/.gradle/caches/modules-2/files-2.1/dev.ryanhcode.sable-companion/sable-companion-common-${minecraft_version}/1.6.0",
+            include: "**/sable-companion-common-${minecraft_version}-1.6.0.jar"
+    )
+    // Simulated (Aeronautics dependency): PropellerBearingBlock implements one of its interfaces, so subclassing the
+    // bearing needs it resolvable at compile time.
+    compileOnly fileTree(
+            dir: "${System.getProperty('user.home')}/.gradle/caches/modules-2/files-2.1/dev.simulated_team.simulated/simulated-neoforge-${minecraft_version}/1.2.1",
+            include: "**/simulated-neoforge-${minecraft_version}-1.2.1.jar"
+    )
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version        : minecraft_version,
+            minecraft_version_range  : minecraft_version_range,
+            neo_version              : neo_version,
+            loader_version_range     : loader_version_range,
+            aeronautics_version_range: aeronautics_version_range,
+            mod_id                   : mod_id,
+            mod_name                 : mod_name,
+            mod_license              : mod_license,
+            mod_version              : mod_version,
+            mod_authors              : mod_authors,
+            mod_description          : mod_description
+    ]
+
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "main": "droneworks:block/drone_camera",
+    "side": "droneworks:block/drone_camera_side",
+    "particle": "droneworks:block/drone_camera"
+  },
+  "elements": [
+    {
+      "from": [4, 4, 12],
+      "to": [12, 12, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#main" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#main" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#side" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#side" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#side" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#side" }
+      }
+    }
+  ]
+}

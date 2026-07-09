@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "aeronautics:propeller_bearing"
+    },
+    {
+      "item": "simulated:gimbal_sensor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "droneworks:tilting_propeller_bearing"
+  }
+}

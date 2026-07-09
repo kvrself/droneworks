@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "droneworks:drone_core",
+    "droneworks:drone_controls",
+    "droneworks:drone_propeller",
+    "droneworks:drone_camera",
+    "droneworks:flap_bearing"
+  ]
+}

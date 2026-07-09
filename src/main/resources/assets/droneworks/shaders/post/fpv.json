@@ -1,0 +1,7 @@
+{
+    "targets": [ "swap" ],
+    "passes": [
+        { "name": "fpv",      "intarget": "minecraft:main", "outtarget": "swap" },
+        { "name": "fpv_blit", "intarget": "swap",           "outtarget": "minecraft:main" }
+    ]
+}

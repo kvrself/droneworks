@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "create:mechanical_bearing" },
+    { "item": "simulated:torsion_spring" },
+    { "item": "create:clutch" },
+    { "item": "create:gearshift" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "droneworks:flap_bearing"
+  }
+}

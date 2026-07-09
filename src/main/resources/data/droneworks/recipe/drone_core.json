@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:brass_casing"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "droneworks:drone_core"
+  }
+}
